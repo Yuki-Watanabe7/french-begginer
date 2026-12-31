@@ -6,6 +6,8 @@
 - 方針の所有者: 利用者兼運用担当 Yuki-Watanabe7
 - 配布判断: [PCP #51](https://github.com/Yuki-Watanabe7/portfolio-control-plane/issues/51)、運用証跡: [PCP #56](https://github.com/Yuki-Watanabe7/portfolio-control-plane/issues/56)
 
+**2026-12-31 追記（[#239](https://github.com/Yuki-Watanabe7/french-begginer/issues/239)）** 所有者は費用を優先し、既存 Mac に本人専用の HTTPS 入口を追加する [ADR 0002](0002-tailnet-hosting.md) を採用した。下記 1・2・4 のうち、本人のフル機能利用は家庭内外から承認端末で接続する方式に更新する。個人用の本番は Mac に置き、認証なしの LAN 公開は行わない。Mac の停止・スリープ中は本人の履歴更新を休止する。一般公開教材は従来どおり本人の承認を経て分離する。
+
 ## 決定
 
 1. 家庭内の本番は、開発用とは別の単一 Compose プロジェクトで動かす。nginx が React のビルド結果と同一オリジンの `/api` を配信し、FastAPI はコンテナ間通信だけ、SQLite は専用の永続ボリュームに置く。

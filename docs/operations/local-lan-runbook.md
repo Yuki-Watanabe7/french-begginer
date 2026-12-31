@@ -49,7 +49,9 @@ bash scripts/probe_production_boundary.sh 127.0.0.1    # 全項目 PASS
 
 初回は上記の明示初期化で DB を作り、現行 schema を記録する。通常起動は DB を作らない。既存の DB がある場合は初期化コマンドを実行しない。`ready: ok (... schema_version=5)` を確認する。`external volume "french-production-tutor-data" not found` が出たら、初回なら上の `docker volume create` を実行する。初回でないのに出た場合は volume 名か Docker の接続先が違うので、新しい volume を作らずに `docker volume ls` と `docker context ls` を確認する。
 
-## LAN へ公開する（所有者の判断後）
+## 従来の LAN 公開手順（本人用 HTTPS では省略）
+
+[既存 Mac を使う本人専用の構成](../adr/0002-tailnet-hosting.md)では、家庭内でも Tailscale 経由で接続する。待ち受けを `127.0.0.1` に保ち、次の「起動と日常確認」に進む。以下は従来の LAN 方式を個別に検証する場合だけに使う。
 
 認証なし HTTP の残余リスク（LAN に届く端末は全機能と API 費用を使え、通信は盗聴・改変されうる）を所有者が受け入れた後に行う。受け入れない場合や、ゲスト・来客・信頼できない IoT を分離できない場合は localhost のままにする。HTTPS と入口認証が必要なら先に別 Issue で設計する。
 
