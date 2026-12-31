@@ -6,7 +6,7 @@
 - 方針の所有者: 利用者兼運用担当 Yuki-Watanabe7
 - 配布判断: [PCP #51](https://github.com/Yuki-Watanabe7/portfolio-control-plane/issues/51)、運用証跡: [PCP #56](https://github.com/Yuki-Watanabe7/portfolio-control-plane/issues/56)
 
-**2026-12-31 追記（[#239](https://github.com/Yuki-Watanabe7/french-begginer/issues/239)）**: 外出先でも本人が学習履歴を更新できるようにする方針を受け、[ADR 0002](0002-tailnet-hosting.md) で本番の置き場所と本人専用の接続方法を比較した。採用は保留中。決定後に、下記 1・2・4 の本番ホスト、外出先での本人利用、クラウド常駐費の前提を更新する。一般公開教材の承認・分離と手動バックアップの方針は継続する。
+**2026-12-31 追記（[#239](https://github.com/Yuki-Watanabe7/french-begginer/issues/239)）** 所有者は費用を優先し、既存 Mac に本人専用の HTTPS 入口を追加する [ADR 0002](0002-tailnet-hosting.md) を採用した。下記 1・2・4 のうち、本人のフル機能利用は家庭内外から承認端末で接続する方式に更新する。個人用の本番は Mac に置き、認証なしの LAN 公開は行わない。Mac の停止・スリープ中は本人の履歴更新を休止する。一般公開教材は従来どおり本人の承認を経て分離する。
 
 ## 決定
 

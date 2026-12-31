@@ -178,7 +178,7 @@ npm run build
 
 ## 家庭内本番・外出先教材の運用設計
 
-家庭内での学習と、一般公開を承認した教材の閲覧については [ADR 0001](docs/adr/0001-local-lan-and-remote-readonly-hosting.md) を参照してください。自宅 Mac の停止中も本人の iPhone から回答を保存するための[運用案の比較（ADR 0002）](docs/adr/0002-tailnet-hosting.md)は、方式・費用上限・個人データ保存先の決定を保留しています。
+個人学習の本番は自宅の Mac で動かし、本人の iPhone・PC から Tailscale 経由で接続する方式を採用しました。Mac の停止・スリープ中は学習記録を更新できません。本人専用の接続機能は実装前です。費用と保存先は[本人用の運用設計（ADR 0002）](docs/adr/0002-tailnet-hosting.md)、一般公開する教材の承認手順は[公開教材の方針（ADR 0001）](docs/adr/0001-local-lan-and-remote-readonly-hosting.md)を参照してください。
 
 家庭内本番の Compose・nginx・アクセス境界（運用化 Phase 1 / Issue #219）は `compose.production.yml` にあり、開発用の `docker compose up` とは別に次の wrapper から操作します。
 
