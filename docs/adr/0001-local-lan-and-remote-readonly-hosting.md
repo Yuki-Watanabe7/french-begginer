@@ -6,6 +6,8 @@
 - 方針の所有者: 利用者兼運用担当 Yuki-Watanabe7
 - 配布判断: [PCP #51](https://github.com/Yuki-Watanabe7/portfolio-control-plane/issues/51)、運用証跡: [PCP #56](https://github.com/Yuki-Watanabe7/portfolio-control-plane/issues/56)
 
+**2026-12-31 追記（[#239](https://github.com/Yuki-Watanabe7/french-begginer/issues/239)）**: 外出先でも本人が学習履歴を更新できるようにする方針を受け、[ADR 0002](0002-tailnet-hosting.md) で本番の置き場所と本人専用の接続方法を比較した。採用は保留中。決定後に、下記 1・2・4 の本番ホスト、外出先での本人利用、クラウド常駐費の前提を更新する。一般公開教材の承認・分離と手動バックアップの方針は継続する。
+
 ## 決定
 
 1. 家庭内の本番は、開発用とは別の単一 Compose プロジェクトで動かす。nginx が React のビルド結果と同一オリジンの `/api` を配信し、FastAPI はコンテナ間通信だけ、SQLite は専用の永続ボリュームに置く。

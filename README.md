@@ -178,7 +178,7 @@ npm run build
 
 ## 家庭内本番・外出先教材の運用設計
 
-家庭内で本番学習し、外出先では承認済み教材だけを読み取る構成を [ADR 0001](docs/adr/0001-local-lan-and-remote-readonly-hosting.md) に記録しています。
+家庭内での学習と、一般公開を承認した教材の閲覧については [ADR 0001](docs/adr/0001-local-lan-and-remote-readonly-hosting.md) を参照してください。自宅 Mac の停止中も本人の iPhone から回答を保存するための[運用案の比較（ADR 0002）](docs/adr/0002-tailnet-hosting.md)は、方式・費用上限・個人データ保存先の決定を保留しています。
 
 家庭内本番の Compose・nginx・アクセス境界（運用化 Phase 1 / Issue #219）は `compose.production.yml` にあり、開発用の `docker compose up` とは別に次の wrapper から操作します。
 
