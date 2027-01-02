@@ -124,7 +124,7 @@ const styles: Record<string, React.CSSProperties> = {
   card: {
     background: '#fff',
     borderRadius: 16,
-    padding: '28px 24px',
+    padding: '24px clamp(12px, 5vw, 24px)',
     boxShadow: '0 4px 24px rgba(0,0,0,0.10)',
     display: 'flex',
     flexDirection: 'column',
@@ -169,7 +169,7 @@ const styles: Record<string, React.CSSProperties> = {
     color: '#888',
   },
   meaning: {
-    fontSize: 44,
+    fontSize: 'clamp(28px, 9vw, 44px)',
     fontWeight: 700,
     color: '#1a1a2e',
     letterSpacing: 2,
@@ -184,7 +184,6 @@ const styles: Record<string, React.CSSProperties> = {
     padding: '14px 16px',
     borderRadius: 12,
     border: '2px solid #d0d7de',
-    outline: 'none',
     width: '100%',
     boxSizing: 'border-box',
     fontFamily: 'inherit',
@@ -224,6 +223,7 @@ const styles: Record<string, React.CSSProperties> = {
     fontWeight: 700,
   },
   answerRow: {
+    maxWidth: '100%',
     display: 'flex',
     alignItems: 'center',
     gap: 8,

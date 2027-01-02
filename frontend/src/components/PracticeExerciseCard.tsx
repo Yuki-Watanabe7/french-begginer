@@ -302,7 +302,7 @@ const styles: Record<string, React.CSSProperties> = {
   card: {
     background: '#fff',
     borderRadius: 16,
-    padding: '28px 24px',
+    padding: '24px clamp(12px, 5vw, 24px)',
     boxShadow: '0 4px 24px rgba(0,0,0,0.10)',
     display: 'flex',
     flexDirection: 'column',
@@ -432,7 +432,6 @@ const styles: Record<string, React.CSSProperties> = {
     padding: '14px 16px',
     borderRadius: 12,
     border: '2px solid #d0d7de',
-    outline: 'none',
     width: '100%',
     boxSizing: 'border-box',
     fontFamily: 'inherit',

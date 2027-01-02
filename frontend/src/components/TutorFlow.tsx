@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { SourceDocument, TutorSessionKind } from '../types'
 import { DEFAULT_TODAY_QUESTION_COUNT } from '../utils/tutor'
 import { PracticeSessionFlow } from './PracticeSessionFlow'
@@ -22,6 +22,10 @@ export function TutorFlow({ onBack }: Props) {
   const [practiceSourceId, setPracticeSourceId] = useState<string | undefined>(undefined)
   const [sessionKind, setSessionKind] = useState<TutorSessionKind>('practice')
   const [questionCount, setQuestionCount] = useState(5)
+
+  useEffect(() => {
+    document.documentElement.scrollTop = 0
+  }, [view])
 
   const openList = () => {
     setJustSaved(false)

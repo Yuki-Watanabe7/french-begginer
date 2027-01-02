@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import './app.css'
 import { ModeSelector } from './components/ModeSelector'
 import { TutorFlow } from './components/TutorFlow'
 import { NounArticleCard } from './components/NounArticleCard'
@@ -16,34 +17,50 @@ import { useQuiz } from './hooks/useQuiz'
 
 type AppMode = 'mode-select' | 'verb' | 'noun' | 'noun_article' | 'tutor'
 
+function currentMode(): AppMode {
+  const mode = window.location.hash.slice(1)
+  if (mode === 'verb' || mode === 'noun' || mode === 'noun_article' || mode === 'tutor') {
+    return mode
+  }
+  return 'mode-select'
+}
+
 export default function App() {
-  const [appMode, setAppMode] = useState<AppMode>('mode-select')
+  const [appMode, setAppMode] = useState(currentMode)
+
+  useEffect(() => {
+    const onNavigate = () => setAppMode(currentMode())
+    window.addEventListener('popstate', onNavigate)
+    return () => window.removeEventListener('popstate', onNavigate)
+  }, [])
+
+  const navigate = (mode: AppMode) => {
+    if (mode === 'mode-select') {
+      if (window.history.state?.fromHome) {
+        window.history.back()
+        return
+      }
+      window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    } else {
+      window.history.pushState({ fromHome: true }, '', `#${mode}`)
+    }
+    setAppMode(mode)
+  }
+
+  // モードを離れた後に届く回答や出題結果は、次の練習に持ち込まない。
+  return <PracticeApp key={appMode} appMode={appMode} navigate={navigate} />
+}
+
+function PracticeApp({ appMode, navigate }: { appMode: AppMode; navigate: (mode: AppMode) => void }) {
   const verbQuiz = useQuiz()
   const nounQuiz = useNounQuiz()
   const nounArticleQuiz = useNounArticleQuiz()
 
-  const handleSelectVerb = () => {
-    setAppMode('verb')
-  }
+  const handleBackToModeSelect = () => navigate('mode-select')
 
-  const handleSelectNoun = () => {
-    setAppMode('noun')
-  }
-
-  const handleSelectNounArticle = () => {
-    setAppMode('noun_article')
-  }
-
-  const handleSelectTutor = () => {
-    setAppMode('tutor')
-  }
-
-  const handleBackToModeSelect = () => {
-    if (appMode === 'verb') verbQuiz.backToSetup()
-    if (appMode === 'noun') nounQuiz.backToSetup()
-    if (appMode === 'noun_article') nounArticleQuiz.backToSetup()
-    setAppMode('mode-select')
-  }
+  useEffect(() => {
+    document.documentElement.scrollTop = 0
+  }, [verbQuiz.state.phase, nounQuiz.state.phase, nounArticleQuiz.state.phase])
 
   const verbNextLabel = (() => {
     const { state } = verbQuiz
@@ -82,18 +99,21 @@ export default function App() {
   })()
 
   return (
-    <div style={styles.root}>
-      <header style={styles.header}>
-        <h1 style={styles.title}>フランス語練習</h1>
+    <div className="practice-app">
+      <header>
+        <h1>フランス語練習</h1>
+        {appMode !== 'mode-select' && (
+          <button type="button" onClick={handleBackToModeSelect}>ホーム</button>
+        )}
       </header>
 
-      <main style={styles.main}>
+      <main>
         {appMode === 'mode-select' && (
           <ModeSelector
-            onSelectVerb={handleSelectVerb}
-            onSelectNoun={handleSelectNoun}
-            onSelectNounArticle={handleSelectNounArticle}
-            onSelectTutor={handleSelectTutor}
+            onSelectVerb={() => navigate('verb')}
+            onSelectNoun={() => navigate('noun')}
+            onSelectNounArticle={() => navigate('noun_article')}
+            onSelectTutor={() => navigate('tutor')}
           />
         )}
 
@@ -253,30 +273,6 @@ export default function App() {
 }
 
 const styles: Record<string, React.CSSProperties> = {
-  root: {
-    minHeight: '100dvh',
-    background: '#f0f4ff',
-    display: 'flex',
-    flexDirection: 'column',
-  },
-  header: {
-    padding: '16px 20px',
-    background: '#1a56d6',
-  },
-  title: {
-    margin: 0,
-    color: '#fff',
-    fontSize: 22,
-    fontWeight: 700,
-  },
-  main: {
-    flex: 1,
-    padding: '24px 16px',
-    maxWidth: 480,
-    width: '100%',
-    margin: '0 auto',
-    boxSizing: 'border-box',
-  },
   msg: {
     textAlign: 'center',
     color: '#666',
