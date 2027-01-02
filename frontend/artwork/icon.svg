@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Book and tricolor bookmark from ../readonly/artwork/icon.svg, with a practice checkmark. -->
+  <rect width="512" height="512" fill="#00796b"/>
+  <path d="M100 168Q178 142 256 180Q334 142 412 168V370Q334 344 256 382Q178 344 100 370Z" fill="#005044"/>
+  <path d="M88 152Q172 124 256 164Q340 124 424 152V354Q340 326 256 366Q172 326 88 354Z" fill="#fff"/>
+  <path d="M256 164Q340 124 424 152V354Q340 326 256 366Z" fill="#e2f7f2"/>
+  <path d="M256 172V354" fill="none" stroke="#92cfc5" stroke-width="10" stroke-linecap="round"/>
+  <path d="M120 208Q166 198 214 216M120 250Q166 240 214 258M120 292Q166 282 214 300" fill="none" stroke="#92cfc5" stroke-width="12" stroke-linecap="round"/>
+  <path d="M300 265L332 295L391 229" fill="none" stroke="#00796b" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M300 100H332V194L300 210Z" fill="#123e9e"/>
+  <path d="M332 100H364V194H332Z" fill="#fff"/>
+  <path d="M364 100H396V210L364 194Z" fill="#ef5261"/>
+</svg>

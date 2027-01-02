@@ -104,7 +104,7 @@ const styles: Record<string, React.CSSProperties> = {
   card: {
     background: '#fff',
     borderRadius: 16,
-    padding: '28px 24px',
+    padding: '24px clamp(12px, 5vw, 24px)',
     boxShadow: '0 4px 24px rgba(0,0,0,0.10)',
     display: 'flex',
     flexDirection: 'column',
@@ -133,6 +133,8 @@ const styles: Record<string, React.CSSProperties> = {
     color: '#666',
   },
   stats: {
+    flexWrap: 'wrap',
+    gap: 8,
     display: 'flex',
     justifyContent: 'space-around',
     background: '#f8fafc',
@@ -201,17 +203,15 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: 14,
   },
   th: {
-    padding: '8px 10px',
+    padding: '8px 4px',
     background: '#f0f4ff',
     color: '#1a56d6',
     fontWeight: 600,
     textAlign: 'left',
-    whiteSpace: 'nowrap',
   },
   td: {
-    padding: '8px 10px',
+    padding: '8px 4px',
     color: '#333',
-    whiteSpace: 'nowrap',
   },
   rowEven: {
     background: '#fff',

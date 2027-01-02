@@ -62,7 +62,7 @@ const styles: Record<string, React.CSSProperties> = {
     flexDirection: 'column',
     alignItems: 'flex-start',
     gap: 4,
-    padding: '16px 20px',
+    padding: '16px clamp(12px, 4vw, 20px)',
     background: '#fff',
     border: '2px solid #e0e7ff',
     borderRadius: 14,

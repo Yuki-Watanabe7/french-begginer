@@ -119,7 +119,7 @@ const styles: Record<string, React.CSSProperties> = {
   card: {
     background: '#fff',
     borderRadius: 16,
-    padding: '28px 24px',
+    padding: '24px clamp(12px, 5vw, 24px)',
     boxShadow: '0 4px 24px rgba(0,0,0,0.10)',
     display: 'flex',
     flexDirection: 'column',
@@ -159,12 +159,13 @@ const styles: Record<string, React.CSSProperties> = {
     textAlign: 'center',
   },
   nounWithTts: {
+    maxWidth: '100%',
     display: 'flex',
     alignItems: 'center',
     gap: 10,
   },
   noun: {
-    fontSize: 44,
+    fontSize: 'clamp(28px, 9vw, 44px)',
     fontWeight: 700,
     color: '#1a1a2e',
     letterSpacing: 2,
